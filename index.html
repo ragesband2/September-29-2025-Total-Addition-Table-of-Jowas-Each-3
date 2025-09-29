@@ -1,0 +1,282 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Total Addition Table of Jowas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 30px;
+            color: #333;
+            text-align: center;
+        }
+        .clickable {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        .clickable:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        .glow {
+            animation: glow 2s infinite alternate;
+        }
+        @keyframes glow {
+            from { filter: hue-rotate(0deg); }
+            to { filter: hue-rotate(360deg); }
+        }
+        .color-change {
+            animation: colorChange 2s infinite alternate;
+        }
+        @keyframes colorChange {
+            0% { background-color: #FFD700; }
+            50% { background-color: #FF6347; }
+            100% { background-color: #32CD32; }
+        }
+        .voice-button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .voice-button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Total Addition Table of Jowas Each</h1>
+        
+        <div class="table-container">
+            <table id="additionTable">
+                <thead>
+                    <tr>
+                        <th>Selected Number</th>
+                        <th>Example Calculation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Rows will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-title">Grouped Sums of Jowas</div>
+        <div class="table-container">
+            <table id="groupedSumTable">
+                <thead>
+                    <tr>
+                        <th>Number Range</th>
+                        <th>Total Sum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Rows will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-title">Annual Total Jowas (1-10 Years)</div>
+        <div class="table-container">
+            <table id="annualTotalTable">
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Total Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Rows will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <button class="voice-button" onclick="speakAll()">Listen to All Descriptions</button>
+
+        <div style="margin-top: 30px; text-align: center;">
+            <span class="clickable" onclick="changeColor(this)">Click Me For Color Change</span>
+            <span class="clickable" onclick="toggleGlow(this)">Click Me For Glow Effect</span>
+            <img src="https://placehold.co/100x100?text=Jowa+Image" alt="Jowa Image" class="clickable" onclick="animateImage(this)" style="display: block; margin: 10px auto; border-radius: 10px;">
+        </div>
+    </div>
+
+    <script>
+        // Generate addition table rows
+        function generateAdditionTable() {
+            const tbody = document.querySelector('#additionTable tbody');
+            for (let i = 1; i <= 100; i++) {
+                const row = document.createElement('tr');
+                const cell1 = document.createElement('td');
+                const cell2 = document.createElement('td');
+                
+                cell1.textContent = `You selected number: ${i}`;
+                cell2.textContent = `${i} + ${i + 1} = ${i + (i + 1)}`;
+                
+                row.appendChild(cell1);
+                row.appendChild(cell2);
+                tbody.appendChild(row);
+            }
+        }
+
+        // Generate grouped sum table
+        function generateGroupedSumTable() {
+            const tbody = document.querySelector('#groupedSumTable tbody');
+            const ranges = [
+                [1, 10], [11, 20], [21, 30], [31, 40], [41, 50],
+                [51, 60], [61, 70], [71, 80], [81, 90], [91, 100]
+            ];
+            
+            ranges.forEach(range => {
+                const start = range[0];
+                const end = range[1];
+                const sum = calculateRangeSum(start, end);
+                
+                const row = document.createElement('tr');
+                const cell1 = document.createElement('td');
+                const cell2 = document.createElement('td');
+                
+                cell1.textContent = `${start}-${end}`;
+                cell2.textContent = `${sum} jowas`;
+                
+                row.appendChild(cell1);
+                row.appendChild(cell2);
+                tbody.appendChild(row);
+            });
+        }
+
+        // Calculate sum of a range
+        function calculateRangeSum(start, end) {
+            return Array.from({length: end - start + 1}, (_, i) => start + i)
+                       .reduce((sum, num) => sum + num, 0);
+        }
+
+        // Generate annual total table
+        function generateAnnualTotalTable() {
+            const tbody = document.querySelector('#annualTotalTable tbody');
+            const baseAmount = 181040;
+            
+            for (let year = 1; year <= 10; year++) {
+                const row = document.createElement('tr');
+                const cell1 = document.createElement('td');
+                const cell2 = document.createElement('td');
+                
+                cell1.textContent = year;
+                cell2.textContent = new Intl.NumberFormat().format(baseAmount * year);
+                
+                row.appendChild(cell1);
+                row.appendChild(cell2);
+                tbody.appendChild(row);
+            }
+        }
+
+        // Function to speak all descriptions
+        function speakAll() {
+            const texts = [];
+            
+            // Add addition table descriptions
+            for (let i = 1; i <= 100; i++) {
+                texts.push(`You selected number: ${i}. Example: ${i} plus ${i + 1} equals ${i + (i + 1)}.`);
+            }
+            
+            // Add grouped sum descriptions
+            const ranges = [
+                [1, 10], [11, 20], [21, 30], [31, 40], [41, 50],
+                [51, 60], [61, 70], [71, 80], [81, 90], [91, 100]
+            ];
+            
+            ranges.forEach(range => {
+                const start = range[0];
+                const end = range[1];
+                const sum = calculateRangeSum(start, end);
+                texts.push(`${start} to ${end} sum is ${sum} jowas.`);
+            });
+            
+            // Add annual total descriptions
+            for (let year = 1; year <= 10; year++) {
+                texts.push(`Year ${year}: ${new Intl.NumberFormat().format(181040 * year)} jowas.`);
+            }
+            
+            // Speak all texts
+            const utterance = new SpeechSynthesisUtterance(texts.join(' '));
+            speechSynthesis.speak(utterance);
+        }
+
+        // Functions for interactive elements
+        function changeColor(element) {
+            element.classList.add('color-change');
+            setTimeout(() => {
+                element.classList.remove('color-change');
+            }, 6000);
+        }
+
+        function toggleGlow(element) {
+            element.classList.toggle('glow');
+        }
+
+        function animateImage(element) {
+            element.style.transform = 'scale(1.2)';
+            element.style.transition = 'transform 0.5s ease';
+            setTimeout(() => {
+                element.style.transform = 'scale(1)';
+            }, 500);
+        }
+
+        // Initialize tables when page loads
+        window.onload = function() {
+            generateAdditionTable();
+            generateGroupedSumTable();
+            generateAnnualTotalTable();
+        };
+    </script>
+</body>
+</html>
